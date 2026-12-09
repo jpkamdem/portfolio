@@ -11,7 +11,7 @@ export class FormationService {
       location: 'Le Kremlin-Bicêtre (94)',
       startDate: 'février 2027',
       endDate: '05/2028',
-      image: '/formations/epitech.jpg',
+      image: 'formations/epitech.jpg',
       upcoming: true,
       skills: [],
     },
@@ -21,7 +21,7 @@ export class FormationService {
       location: 'Meaux (77)',
       startDate: '09/2022',
       endDate: '05/2025',
-      image: '/formations/gustave-eiffel.jpg',
+      image: 'formations/gustave-eiffel.jpg',
       skills: [
         SKILLS.git, SKILLS.github, SKILLS.java, SKILLS.javascript, SKILLS.typescript,
         SKILLS.php, SKILLS.sql, SKILLS.angular, SKILLS.react, SKILLS.reactNative,
