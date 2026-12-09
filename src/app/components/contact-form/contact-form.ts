@@ -9,7 +9,7 @@ import { PortfolioDataService } from '../../services/portfolio-data-service';
 })
 export class ContactForm {
   private readonly document = inject(DOCUMENT);
-  private readonly data = inject(PortfolioDataService);
+  private readonly sendEmail = inject(PortfolioDataService).getEmail();
 
   protected readonly name = signal('');
   protected readonly email = signal('');
@@ -29,6 +29,6 @@ export class ContactForm {
 
     const subject = encodeURIComponent(`Contact portfolio - ${this.name()}`);
     const body = encodeURIComponent(`${this.message()}\n\n${this.name()} (${this.email()})`);
-    this.document.location.href = `mailto:${this.data.email}?subject=${subject}&body=${body}`;
+    this.document.location.href = `mailto:${this.sendEmail}?subject=${subject}&body=${body}`;
   }
 }
