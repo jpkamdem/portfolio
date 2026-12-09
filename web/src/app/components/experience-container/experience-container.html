@@ -1,0 +1,6 @@
+<div class="space-y-6">
+  @for (experience of experiences(); track experience.title) {
+  <app-experience-item [title]="experience.title" [role]="experience.role" [startDate]="experience.startDate"
+    [endDate]="experience.endDate" [tasks]="experience.tasks ?? []" [skills]="experience.skills" />
+  }
+</div>

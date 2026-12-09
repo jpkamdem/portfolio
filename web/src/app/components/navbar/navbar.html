@@ -1,0 +1,24 @@
+<header class="border-b border-blush bg-white/70 backdrop-blur">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+    <a routerLink="/" class="font-bold text-wine">JP Kamdem</a>
+
+    <button type="button" class="rounded-lg border border-blush px-3 py-1 text-sm md:hidden"
+      [attr.aria-expanded]="menuOpen()" (click)="toggleMenu()">
+      Menu
+    </button>
+
+    <ul
+      class="absolute left-0 top-14 w-full flex-col gap-1 border-b border-blush bg-white p-4 md:static md:flex md:w-auto md:flex-row md:gap-6 md:border-0 md:bg-transparent md:p-0"
+      [class.flex]="menuOpen()" [class.hidden]="!menuOpen()">
+      @for (link of links; track link.path) {
+      <li>
+        <a [routerLink]="link.path" routerLinkActive="text-wine font-semibold"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }" class="block py-1 hover:text-wine"
+          (click)="menuOpen.set(false)">
+          {{ link.label }}
+        </a>
+      </li>
+      }
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,8 @@
+<section class="rounded-2xl border border-blush bg-white/60 p-5">
+  <h2 class="mb-4 text-lg font-semibold text-wine">{{ title() }}</h2>
+  <div class="flex flex-wrap gap-2">
+    @for (skill of skills(); track skill.title) {
+    <app-skill-item [title]="skill.title" [image]="skill.image" />
+    }
+  </div>
+</section>

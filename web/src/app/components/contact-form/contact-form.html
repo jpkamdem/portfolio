@@ -1,0 +1,21 @@
+<form class="space-y-4" (submit)="send($event)">
+  <label class="block">
+    <span class="text-sm font-medium">Nom</span>
+    <input type="text" name="name" [value]="name()" (input)="update(name, $event)"
+      class="mt-1 w-full rounded-lg border border-blush bg-white/70 px-3 py-2 focus:outline-2 focus:outline-wine" />
+  </label>
+  <label class="block">
+    <span class="text-sm font-medium">Email</span>
+    <input type="email" name="email" [value]="email()" (input)="update(email, $event)"
+      class="mt-1 w-full rounded-lg border border-blush bg-white/70 px-3 py-2 focus:outline-2 focus:outline-wine" />
+  </label>
+  <label class="block">
+    <span class="text-sm font-medium">Message</span>
+    <textarea rows="5" name="message" [value]="message()" (input)="update(message, $event)"
+      class="mt-1 w-full rounded-lg border border-blush bg-white/70 px-3 py-2 focus:outline-2 focus:outline-wine"></textarea>
+  </label>
+  <button type="submit" [disabled]="!isValid()"
+    class="rounded-lg bg-olive px-5 py-2 font-medium text-white transition hover:bg-sage disabled:cursor-not-allowed disabled:opacity-50">
+    Envoyer
+  </button>
+</form>
