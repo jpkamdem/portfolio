@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormationContainer } from '../../components/formation-container/formation-container';
 import { PageTitle } from '../../components/page-title/page-title';
+import { FormationService } from '../../services/formation-service';
 import { PortfolioDataService } from '../../services/portfolio-data-service';
 
 @Component({
@@ -10,5 +11,5 @@ import { PortfolioDataService } from '../../services/portfolio-data-service';
   templateUrl: './formation.html',
 })
 export class Formation {
-  protected readonly formations = inject(PortfolioDataService).formations;
+  protected readonly formations = inject(FormationService).formations;
 }

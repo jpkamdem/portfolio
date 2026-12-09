@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { PageTitle } from '../../components/page-title/page-title';
 import { ProjectContainer } from '../../components/project-container/project-container';
 import { PortfolioDataService } from '../../services/portfolio-data-service';
+import { ProjectService } from '../../services/project-service';
 
 @Component({
   imports: [PageTitle, ProjectContainer],
@@ -10,5 +11,5 @@ import { PortfolioDataService } from '../../services/portfolio-data-service';
   templateUrl: './projects.html',
 })
 export class Projects {
-  protected readonly projects = inject(PortfolioDataService).projects;
+  protected readonly projects = inject(ProjectService).projects;
 }

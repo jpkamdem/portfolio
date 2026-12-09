@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { PageTitle } from '../../components/page-title/page-title';
 import { SkillContainer } from '../../components/skill-container/skill-container';
 import { PortfolioDataService } from '../../services/portfolio-data-service';
+import { SkillService } from '../../services/skill-service';
 
 @Component({
   imports: [PageTitle, SkillContainer],
@@ -10,5 +11,5 @@ import { PortfolioDataService } from '../../services/portfolio-data-service';
   templateUrl: './skills.html',
 })
 export class Skills {
-  protected readonly groups = inject(PortfolioDataService).skillGroups;
+  protected readonly groups = inject(SkillService).skillGroups;
 }

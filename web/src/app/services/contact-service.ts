@@ -1,0 +1,30 @@
+import { inject, Service, signal } from '@angular/core';
+import { Contact } from '../types';
+import { PortfolioDataService } from './portfolio-data-service';
+
+@Service()
+export class ContactService {
+  readonly email = inject(PortfolioDataService).getEmail()
+
+  readonly contacts = signal<Contact[]>([
+    {
+      label: 'LinkedIn',
+      value: 'Mon profil LinkedIn',
+      href: 'https://www.linkedin.com/in/jean-philippe-kamdem-92b699210/',
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      value: 'Mon profil GitHub',
+      href: 'https://github.com/jpkamdem/',
+      external: true,
+    },
+    { label: 'Email', value: this.email, href: `mailto:${this.email}` },
+    {
+      label: 'CV',
+      value: 'Télécharger mon CV (PDF)',
+      href: 'cv-jean-philippe-kamdem.pdf',
+      download: true,
+    },
+  ]).asReadonly();
+}

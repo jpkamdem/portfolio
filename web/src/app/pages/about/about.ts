@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { PageTitle } from '../../components/page-title/page-title';
-import { PortfolioDataService } from '../../services/portfolio-data-service';
+import { ProfileService } from '../../services/profile-service';
 
 @Component({
   imports: [PageTitle],
@@ -9,5 +9,5 @@ import { PortfolioDataService } from '../../services/portfolio-data-service';
   templateUrl: './about.html',
 })
 export class About {
-  protected readonly profile = inject(PortfolioDataService).profile;
+  protected readonly profile = inject(ProfileService).profile;
 }
