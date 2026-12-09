@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #855353;
+  --color-bark: #574141;
+  --color-blush: #bfa5a4;
+  --color-olive: #5f643e;
+  --color-sage: #92966e;
+}
+
+@layer base {
+  body {
+    @apply bg-blush/15 text-bark antialiased;
+  }
+}
