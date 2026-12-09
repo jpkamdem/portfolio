@@ -9,6 +9,7 @@ export const SKILLS = {
   kubernetes: skill('Kubernetes', 'kubernetes'),
   git: skill('Git', 'git'),
   github: skill('GitHub', 'github'),
+  githubPages: skill('Github Pages', 'github'),
   githubActions: skill('GitHub Actions', 'githubactions'),
   prometheus: skill('Prometheus', 'prometheus'),
   grafana: skill('Grafana', 'grafana'),
@@ -26,6 +27,7 @@ export const SKILLS = {
   laravel: skill('Laravel', 'laravel'),
   postgres: skill('PostgreSQL', 'postgresql'),
   sql: skill('SQL', 'postgresql'),
+  tailwind: skill('Tailwindcss', 'tailwindcss')
 };
 
 @Service()

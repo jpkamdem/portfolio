@@ -14,9 +14,10 @@ export class ProjectItem {
   readonly endDate = input<string>();
   readonly description = input.required<string>();
   readonly image = input.required<string>();
+  readonly tasks = input<string[]>([])
   readonly skills = input<Skill[]>([]);
 
   protected readonly period = computed(() =>
-    this.endDate() ? `${this.startDate()} - ${this.endDate()}` : `Depuis ${this.startDate()}`,
+    this.endDate() ? `${this.startDate()} - ${this.endDate()}` : `${this.startDate()}`,
   );
 }

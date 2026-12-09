@@ -7,6 +7,9 @@
       <span class="text-sm text-bark/70">{{ period() }}</span>
     </div>
     <p class="text-sm leading-relaxed">{{ description() }}</p>
+    @for (task of tasks(); track $index) {
+      <li class="list-disc pl-5 text-sm">{{ task }}</li>
+    }
     <div class="flex flex-wrap gap-2">
       @for (skill of skills(); track skill.title) {
       <app-skill-item [title]="skill.title" [image]="skill.image" />

@@ -1,6 +1,6 @@
 <div class="grid gap-6 md:grid-cols-2">
   @for (project of projects(); track project.title) {
   <app-project-item [title]="project.title" [startDate]="project.startDate" [endDate]="project.endDate"
-    [description]="project.description" [image]="project.image" [skills]="project.skills" />
+    [description]="project.description" [image]="project.image" [skills]="project.skills" [tasks]="project.tasks" />
   }
 </div>

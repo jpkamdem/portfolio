@@ -5,6 +5,7 @@ export interface Project {
   startDate: string;
   endDate?: string;
   description: string;
+  tasks: string[]
   image: string;
   skills: Skill[];
 }
