@@ -1,6 +1,8 @@
 FROM node:lts-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS web-base
 WORKDIR /app
-RUN apt update && rm -rf /var/lib/apt/lists/
+RUN apt-get update \
+  && apt-get install -y ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
 
 FROM web-base AS web-deps
 COPY web/package*.json .
