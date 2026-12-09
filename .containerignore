@@ -1,0 +1,9 @@
+.dockerignore
+node_modules
+dist
+.angular
+.git
+.gitignore
+Dockerfile
+Containerfile
+README.md
