@@ -5,6 +5,14 @@ import { HobbyGroup } from '../types';
 export class HobbyService {
   private readonly groups = signal<HobbyGroup[]>([
     {
+      title: 'Musique',
+      ratio: 'square',
+      hobbies: [
+        { title: 'Guitare acoustique (pratiquée pendant 7 ans)', image: 'hobbies/musique/guitar.jpg' },
+        // { title: 'title', image: 'hobbies/musique/image.png' },
+      ],
+    },
+    {
       title: 'Animes, mangas & manhuas',
       hobbies: [
         { title: 'Tower of God', image: 'hobbies/animes-mangas-manhuas/tower-of-god.jpg' },
@@ -34,14 +42,6 @@ export class HobbyService {
         // { title: 'title', image: 'hobbies/films-series/image.png' },
       ]
     },
-    // {
-    //   title: 'Musique',
-    //   ratio: 'square',
-    //   hobbies: [
-    //     { title: 'Artiste 1', image: 'hobbies/musique/artiste-1.jpg' },
-    //     // { title: 'title', image: 'hobbies/musique/image.png' },
-    //   ],
-    // },
   ]).asReadonly();
 
   getGroups() {
