@@ -23,7 +23,7 @@ export class ContactService {
     {
       label: 'CV',
       value: 'Télécharger mon CV (PDF)',
-      href: 'cv-jean-philippe-kamdem.pdf',
+      href: '/contact/cv_base.pdf',
       download: true,
     },
   ]).asReadonly();
