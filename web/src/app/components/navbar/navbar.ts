@@ -12,6 +12,7 @@ export class Navbar {
 
   protected readonly links = [
     { path: '/', label: 'Accueil' },
+    { path: '/formation', label: 'Formation' },
     { path: '/a-propos', label: 'À propos' },
     { path: '/competences', label: 'Compétences' },
     { path: '/experiences', label: 'Expériences' },

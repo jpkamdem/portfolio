@@ -28,6 +28,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact)
   },
   {
+    path: 'formation',
+    title: 'Formation',
+    loadComponent: () => import('./pages/formation/formation').then((m) => m.Formation)
+  },
+  {
     path: '**',
     title: 'Page introuvable',
     loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound)

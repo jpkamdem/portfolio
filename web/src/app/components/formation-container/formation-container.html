@@ -1,0 +1,14 @@
+    <div class="space-y-6">
+      @for (formation of formations(); track formation.title) {
+        <app-formation-item
+          [title]="formation.title"
+          [school]="formation.school"
+          [location]="formation.location"
+          [startDate]="formation.startDate"
+          [endDate]="formation.endDate"
+          [image]="formation.image"
+          [upcoming]="formation.upcoming ?? false"
+          [skills]="formation.skills"
+        />
+      }
+    </div>

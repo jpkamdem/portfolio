@@ -1,5 +1,5 @@
 import { Service, signal } from '@angular/core';
-import { Contact, Experience, Project, Skill, SkillGroup } from '../types';
+import { Contact, Experience, Formation, Project, Skill, SkillGroup } from '../types';
 
 const icon = (name: string, variant = 'original'): string =>
   `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${name}/${name}-${variant}.svg`;
@@ -16,6 +16,7 @@ const SKILLS = {
   dockerCompose: skill('Docker Compose', 'docker'),
   kubernetes: skill('Kubernetes', 'kubernetes'),
   git: skill('Git', 'git'),
+  github: skill('GitHub', 'github'),
   githubActions: skill('GitHub Actions', 'githubactions'),
   prometheus: skill('Prometheus', 'prometheus'),
   grafana: skill('Grafana', 'grafana'),
@@ -91,7 +92,7 @@ export class PortfolioDataService {
       startDate: '09/2026',
       description:
         "Gestionnaire d'inventaire pour vaisseau spatial (projet de formation). Mise en place de la supervision des services (Prometheus, Grafana), d'une pipeline CI/CD GitHub Actions pour automatiser les tests unitaires, d'un environnement de test local avec Docker Compose et d'un script Bash de lancement. Interface Angular / TypeScript et backend Java / Spring Boot.",
-      image: '/eurosupply.png',
+      image: '/projects/eurosupply.png',
       skills: [
         SKILLS.angular, SKILLS.typescript, SKILLS.java, SKILLS.spring, SKILLS.docker,
         SKILLS.githubActions, SKILLS.prometheus, SKILLS.grafana, SKILLS.bash,
@@ -103,7 +104,7 @@ export class PortfolioDataService {
       endDate: '03/2025',
       description:
         "Application de gestion d'équipe de football amateur (projet universitaire). Conteneurisation des services frontend et backend, déploiement de test local avec Docker Compose, conception de la base PostgreSQL, développement du backend (Node.js / TypeScript) et d'une partie des interfaces web (React) et mobile (React Native). Coordination technique de l'équipe.",
-      image: '/pulsora.png',
+      image: '/projects/pulsora.png',
       skills: [
         SKILLS.node, SKILLS.typescript, SKILLS.react, SKILLS.reactNative, SKILLS.postgres,
         SKILLS.docker, SKILLS.dockerCompose,
@@ -139,6 +140,32 @@ export class PortfolioDataService {
         'Développement backend (PHP / Laravel)',
       ],
       skills: [SKILLS.docker, SKILLS.bash, SKILLS.php, SKILLS.laravel],
+    },
+  ]).asReadonly();
+
+  readonly formations = signal<Formation[]>([
+    {
+      title: 'Master of Science (MSc) Cloud - en alternance',
+      school: 'EPITECH',
+      location: 'Le Kremlin-Bicêtre (94)',
+      startDate: 'février 2027',
+      endDate: '05/2028',
+      image: '/formations/epitech.jpg',
+      upcoming: true,
+      skills: [],
+    },
+    {
+      title: 'Licence Métiers du Multimédia et de l’Internet',
+      school: 'Université Gustave Eiffel',
+      location: 'Meaux (77)',
+      startDate: '09/2022',
+      endDate: '05/2025',
+      image: '/formations/gustave-eiffel.jpg',
+      skills: [
+        SKILLS.git, SKILLS.github, SKILLS.java, SKILLS.javascript, SKILLS.typescript,
+        SKILLS.php, SKILLS.sql, SKILLS.angular, SKILLS.react, SKILLS.reactNative,
+        SKILLS.laravel, SKILLS.linux, SKILLS.bash, SKILLS.docker,
+      ],
     },
   ]).asReadonly();
 }
