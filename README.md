@@ -7,9 +7,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-**Site en ligne : https://<user>.github.io/<repo>/**
+**Site en ligne : https://jpkamdem.github.io/portfolio/**
 
-![Aperçu du portfolio](projects/portfolio.png)
+![Aperçu du portfolio](/public/projects/portfolio.png)
 
 ## Aperçu
 
