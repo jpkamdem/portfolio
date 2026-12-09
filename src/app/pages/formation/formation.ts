@@ -10,5 +10,6 @@ import { FormationService } from '../../services/formation-service';
   templateUrl: './formation.html',
 })
 export class Formation {
-  protected readonly formations = inject(FormationService).formations;
+  private readonly formationsService = inject(FormationService);
+  protected readonly formations = this.formationsService.getFormations();
 }

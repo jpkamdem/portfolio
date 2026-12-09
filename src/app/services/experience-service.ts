@@ -4,7 +4,7 @@ import { SKILLS } from './skill-service';
 
 @Service()
 export class ExperienceService {
-  readonly experiences = signal<Experience[]>([
+  private readonly experiences = signal<Experience[]>([
     {
       title: 'EzCare AI, Paris',
       role: 'Stage - Développeur web full-stack',
@@ -34,4 +34,8 @@ export class ExperienceService {
       skills: [SKILLS.docker, SKILLS.bash, SKILLS.php, SKILLS.laravel],
     },
   ]).asReadonly();
+
+  getExperiences() {
+    return this.experiences;
+  }
 }

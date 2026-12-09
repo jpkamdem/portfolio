@@ -4,7 +4,7 @@ import { SKILLS } from './skill-service';
 
 @Service()
 export class FormationService {
-  readonly formations = signal<Formation[]>([
+  private readonly formations = signal<Formation[]>([
     {
       title: 'Bac +5 Master of Science (MSc) Cloud - en alternance',
       school: 'EPITECH',
@@ -29,4 +29,8 @@ export class FormationService {
       ],
     },
   ]).asReadonly();
+
+  getFormations() {
+    return this.formations;
+  }
 }

@@ -10,5 +10,6 @@ import { ContactService } from '../../services/contact-service';
   templateUrl: './contact.html',
 })
 export class Contact {
-  protected readonly contacts = inject(ContactService).contacts;
+  private readonly contactService = inject(ContactService);
+  protected readonly contacts = this.contactService.getContacts();
 }

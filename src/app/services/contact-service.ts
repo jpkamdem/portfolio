@@ -4,9 +4,9 @@ import { PortfolioDataService } from './portfolio-data-service';
 
 @Service()
 export class ContactService {
-  readonly email = inject(PortfolioDataService).getEmail()
+  readonly portfolioDataService = inject(PortfolioDataService);
 
-  readonly contacts = signal<Contact[]>([
+  private readonly contacts = signal<Contact[]>([
     {
       label: 'LinkedIn',
       value: 'Mon profil LinkedIn',
@@ -19,7 +19,7 @@ export class ContactService {
       href: 'https://github.com/jpkamdem/',
       external: true,
     },
-    { label: 'Email', value: this.email, href: `mailto:${this.email}` },
+    { label: 'Email', value: this.portfolioDataService.getEmail(), href: `mailto:${this.portfolioDataService.getEmail()}` },
     {
       label: 'CV',
       value: 'Télécharger mon CV (PDF)',
@@ -27,4 +27,8 @@ export class ContactService {
       download: true,
     },
   ]).asReadonly();
+
+  getContacts() {
+    return this.contacts;
+  }
 }

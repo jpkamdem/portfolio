@@ -4,7 +4,7 @@ import { SKILLS } from './skill-service';
 
 @Service()
 export class ProjectService {
-  readonly projects = signal<Project[]>([
+  private readonly projects = signal<Project[]>([
     {
       title: 'Eurosupply',
       startDate: '09/2026',
@@ -51,4 +51,8 @@ export class ProjectService {
       skills: [SKILLS.typescript, SKILLS.angular, SKILLS.github, SKILLS.githubActions, SKILLS.tailwind, SKILLS.githubPages]
     }
   ]).asReadonly();
+
+  getProjects() {
+    return this.projects;
+  }
 }

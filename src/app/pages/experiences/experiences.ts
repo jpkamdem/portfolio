@@ -10,5 +10,6 @@ import { ExperienceService } from '../../services/experience-service';
   templateUrl: './experiences.html',
 })
 export class Experiences {
-  protected readonly experiences = inject(ExperienceService).experiences;
+  private readonly experiencesService = inject(ExperienceService);
+  protected readonly experiences = this.experiencesService.getExperiences();
 }

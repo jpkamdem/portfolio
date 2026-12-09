@@ -10,5 +10,6 @@ import { ProjectService } from '../../services/project-service';
   templateUrl: './projects.html',
 })
 export class Projects {
-  protected readonly projects = inject(ProjectService).projects;
+  private readonly projectsService = inject(ProjectService);
+  protected readonly projects = this.projectsService.getProjects();
 }

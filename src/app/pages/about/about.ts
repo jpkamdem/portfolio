@@ -9,5 +9,6 @@ import { ProfileService } from '../../services/profile-service';
   templateUrl: './about.html',
 })
 export class About {
-  protected readonly profile = inject(ProfileService).profile;
+  private readonly profileService = inject(ProfileService);
+  protected readonly profile = this.profileService.getProfile();
 }

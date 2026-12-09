@@ -18,7 +18,7 @@ export class HobbyService {
       ],
     },
     {
-      title: 'Jeux vidéo',
+      title: 'Jeux vidéos',
       hobbies: [
         { title: 'Octopath Traveler II', image: 'hobbies/jeux-videos/octopath-traveler-ii.webp' },
         { title: 'Fantasy Life i: The girl who steals time', image: 'hobbies/jeux-videos/fl-the-girl-who-steals-time.webp' },
