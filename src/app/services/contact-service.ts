@@ -23,7 +23,7 @@ export class ContactService {
     {
       label: 'CV',
       value: 'Télécharger mon CV (PDF)',
-      href: 'contact/cv_base.pdf',
+      href: 'contact/CV_KAMDEM_Jean-Philippe_Alternance_DevOps.pdf',
       download: true,
     },
   ]).asReadonly();

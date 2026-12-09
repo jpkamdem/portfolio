@@ -1,59 +1,118 @@
-# Web
+# Portfolio — Jean-Philippe Kamdem
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.0.
+> Développeur Full-Stack en transition vers le DevOps et le cloud.
+> Admis au Master of Science Cloud d'EPITECH (rentrée février 2027), en recherche d'alternance.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-22-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
 
-To start a local development server, run:
+**Site en ligne : https://<user>.github.io/<repo>/**
 
-```bash
-ng serve
+![Aperçu du portfolio](projects/portfolio.png)
+
+## Aperçu
+
+Portfolio personnel présentant mon parcours, mes compétences, mes expériences, mes projets et ma formation. Le site est entièrement statique, prérendu au build et redéployé automatiquement à chaque push sur `main`.
+
+| Route | Contenu |
+| --- | --- |
+| `/` | Nom et intitulé du CV |
+| `/a-propos` | Profil |
+| `/competences` | Compétences regroupées par domaine |
+| `/experiences` | Stages et missions |
+| `/projets` | Projets avec illustrations et technologies |
+| `/formation` | Parcours scolaire (EPITECH à venir, Université Gustave Eiffel) |
+| `/contact` | LinkedIn, GitHub, email, téléchargement du CV et formulaire |
+| `**` | Page 404 avec redirection vers l'accueil |
+
+## Stack
+
+- **Angular 22** : composants standalone, routes chargées à la demande, mode zoneless
+- **Signals** : `signal`, `computed`, `input()` partout où c'est possible
+- **Tailwind CSS 4** : palette personnalisée via `@theme`
+- **Prérendu statique (SSG)** : pages générées au build, adaptées à GitHub Pages
+- **GitHub Actions + GitHub Pages** : build et déploiement automatiques
+
+## Choix techniques
+
+- **Flux des données** : le contenu (profil, compétences, projets, expériences, formations, contacts) est réparti dans de petits services spécialisés, exposés en signals en lecture seule. Modifier une section revient à modifier le service correspondant.
+- **Composants réutilisables** : chaque liste suit le même schéma `*Container` → `*Item` → `SkillItem`.
+- **Nouvelle syntaxe de template** : `@for` et `@if` à la place des directives structurelles.
+- **Chemins d'assets relatifs** : le site est servi sous `/<repo>/`, donc aucune image n'est référencée avec un `/` initial.
+
+## Architecture
+
+```text
+.
+├── .github/workflows/deploy.yml   # CI/CD : build + déploiement Pages
+├── public/
+│   ├── cv-jean-philippe-kamdem.pdf
+│   ├── projects/                  # illustrations des projets
+│   └── formations/                # visuels des formations
+└── src/
+    ├── styles.css                 # Tailwind + palette
+    └── app/
+        ├── components/            # navbar, containers, items, formulaire
+        ├── pages/                 # une page par route
+        ├── services/              # un service par section (profile, skill, project, experience, formation, contact)
+        └── types/                 # Skill, Project, Experience, Formation, Contact
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Prise en main
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Prérequis : Node.js 24 et Angular CLI 22.
 
 ```bash
-ng generate component component-name
+git clone https://github.com/<user>/<repo>.git
+cd <repo>
+npm ci
+npm start                          # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Build de production, à tester en local avec un serveur statique :
 
 ```bash
-ng generate --help
+npx ng build --base-href /<repo>/
+npx http-server dist/web/browser -p 8080
 ```
 
-## Building
+## Modifier le contenu
 
-To build the project run:
+1. Édite le service correspondant dans `src/app/services/` (par exemple `project-service.ts` pour les projets, `profile-service.ts` pour le titre et le profil).
+2. Dépose les images dans `public/projects/` et `public/formations/`, puis référence-les sans `/` initial (`projects/mon-image.png`).
+3. Remplace `public/cv-jean-philippe-kamdem.pdf` pour mettre à jour le CV téléchargeable.
+4. Les icônes de compétences viennent de [Devicon](https://devicon.dev/), via CDN.
 
-```bash
-ng build
+## Déploiement (CI/CD)
+
+```mermaid
+flowchart LR
+    A[Push sur main] --> B[npm ci]
+    B --> C[ng build<br/>prérendu statique]
+    C --> D[Fallback 404.html]
+    D --> E[Upload artefact Pages]
+    E --> F[Deploy sur GitHub Pages]
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Le workflow [`deploy.yml`](.github/workflows/deploy.yml) s'exécute à chaque commit sur `main` (et à la demande). Il installe les dépendances de façon reproductible avec `npm ci`, construit le site avec le bon `base-href`, puis le publie via les actions officielles de GitHub Pages.
 
-## Running unit tests
+## Charte graphique
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| Nom | Couleur | Usage |
+| --- | --- | --- |
+| `wine` | `#855353` | Titres, accents |
+| `bark` | `#574141` | Texte |
+| `blush` | `#bfa5a4` | Bordures, fonds |
+| `olive` | `#5f643e` | Boutons, rôles |
+| `sage` | `#92966e` | Badges de compétences |
 
-```bash
-ng test
-```
+## Licence
 
-## Running end-to-end tests
+Le code est publié sous licence [MIT](LICENSE). Les contenus personnels (textes, CV, images, logos) restent la propriété de Jean-Philippe Kamdem, tous droits réservés.
 
-For end-to-end (e2e) testing, run:
+## Contact
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- LinkedIn : https://www.linkedin.com/in/<profil>
+- GitHub : https://github.com/<user>
+- Email : jpkamdem@proton.me

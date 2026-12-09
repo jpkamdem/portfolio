@@ -4,8 +4,8 @@ import { Service, signal } from '@angular/core';
 export class ProfileService {
   readonly profile = signal({
     fullName: 'Jean-Philippe KAMDEM',
-    headline: 'Développeur logiciel (front, back, mobile) | DevOps, GitOps',
+    headline: 'Développeur Full-Stack | Orientation DevOps & Cloud',
     about:
-      "Développeur full-stack de formation (Licence Bac+3), je m'oriente vers l'infrastructure et le cloud et rejoins le Master of Science Cloud d'EPITECH en 02/2027. Mon parcours de développeur m'a conduit à prendre en charge le déploiement de mes propres applications : conteneurisation (Docker), pipelines CI/CD (GitHub Actions), supervision (Prometheus, Grafana) et automatisation (Bash). Utilisateur quotidien de Linux depuis 3 ans, je souhaite consolider mes bases en systèmes, réseaux et Kubernetes, au service de l'exploitation et de l'évolution d'infrastructures fiables et sécurisées.",
+      "Développeur full-stack (Licence Bac+3), j'ai conçu et développé des applications web et mobile sur plusieurs projets et stages (Angular, React, Spring Boot, Node.js, FastAPI, Laravel). Au fil de ces projets, j'ai pris goût à tout ce qui entoure le code : conteneurisation (Docker), pipelines CI/CD (GitHub Actions), supervision (Prometheus, Grafana) et automatisation (Bash). Utilisateur quotidien de Linux depuis 3 ans, je rejoins en 02/2027 le Master of Science Cloud d'EPITECH pour approfondir l'infrastructure, les réseaux et Kubernetes. Je recherche une alternance où mettre mes compétences de développeur au service de projets, tout en montant en compétence sur le DevOps et le cloud.",
   }).asReadonly();
 }

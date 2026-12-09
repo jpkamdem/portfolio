@@ -43,7 +43,7 @@ export class SkillService {
       title: 'Développement',
       skills: [
         SKILLS.java, SKILLS.spring, SKILLS.typescript, SKILLS.javascript, SKILLS.angular,
-        SKILLS.react, SKILLS.node, SKILLS.python, SKILLS.fastapi, SKILLS.php, SKILLS.laravel,
+        SKILLS.react, SKILLS.reactNative, SKILLS.node, SKILLS.python, SKILLS.fastapi, SKILLS.php, SKILLS.laravel,
       ],
     },
     { title: 'Bases de données', skills: [SKILLS.sql, SKILLS.postgres] },

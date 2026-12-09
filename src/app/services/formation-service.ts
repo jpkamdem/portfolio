@@ -6,7 +6,7 @@ import { SKILLS } from './skill-service';
 export class FormationService {
   readonly formations = signal<Formation[]>([
     {
-      title: 'Master of Science (MSc) Cloud - en alternance',
+      title: 'Bac +5 Master of Science (MSc) Cloud - en alternance',
       school: 'EPITECH',
       location: 'Le Kremlin-Bicêtre (94)',
       startDate: 'février 2027',
@@ -16,7 +16,7 @@ export class FormationService {
       skills: [],
     },
     {
-      title: 'Licence Métiers du Multimédia et de l’Internet',
+      title: 'Bac +3 Licence Métiers du Multimédia et de l’Internet',
       school: 'Université Gustave Eiffel',
       location: 'Meaux (77)',
       startDate: '09/2022',
