@@ -1,0 +1,6 @@
+<app-page-title title="Hobbies" />
+<div class="space-y-12">
+  @for (group of groups(); track group.title) {
+  <app-hobby-container [title]="group.title" [hobbies]="group.hobbies" [ratio]="group.ratio ?? 'portrait'" />
+  }
+</div>

@@ -1,0 +1,8 @@
+<section>
+  <h2 class="mb-4 text-2xl font-semibold text-wine">{{ title() }}</h2>
+  <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
+    @for (hobby of hobbies(); track hobby.title) {
+    <app-hobby-item [title]="hobby.title" [image]="hobby.image" [ratio]="ratio()" />
+    }
+  </div>
+</section>

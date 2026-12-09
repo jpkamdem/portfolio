@@ -19,19 +19,18 @@ Portfolio personnel présentant mon parcours, mes compétences, mes expériences
 | --- | --- |
 | `/` | Nom et intitulé du CV |
 | `/a-propos` | Profil |
+| `/formation` | Parcours scolaire (EPITECH à venir, Université Gustave Eiffel) |
 | `/competences` | Compétences regroupées par domaine |
 | `/experiences` | Stages et missions |
 | `/projets` | Projets avec illustrations et technologies |
-| `/formation` | Parcours scolaire (EPITECH à venir, Université Gustave Eiffel) |
+| `/hobbies` | Centres d'intérêt illustrés : films & séries, animes & mangas, jeux vidéo |
 | `/contact` | LinkedIn, GitHub, email, téléchargement du CV et formulaire |
 | `**` | Page 404 avec redirection vers l'accueil |
 
 ## Stack
 
 - **Angular 22** : composants standalone, routes chargées à la demande, mode zoneless
-- **Signals** : `signal`, `computed`, `input()` partout où c'est possible
 - **Tailwind CSS 4** : palette personnalisée via `@theme`
-- **Prérendu statique (SSG)** : pages générées au build, adaptées à GitHub Pages
 - **GitHub Actions + GitHub Pages** : build et déploiement automatiques
 
 ## Choix techniques
@@ -44,19 +43,19 @@ Portfolio personnel présentant mon parcours, mes compétences, mes expériences
 ## Architecture
 
 ```text
-.
-├── .github/workflows/deploy.yml   # CI/CD : build + déploiement Pages
 ├── public/
 │   ├── cv-jean-philippe-kamdem.pdf
 │   ├── projects/                  # illustrations des projets
-│   └── formations/                # visuels des formations
+│   ├── formations/                # visuels des formations
+│   └── hobbies/                   # visuels par catégorie (films-series, animes-mangas, musique, jeux-video)
 └── src/
     ├── styles.css                 # Tailwind + palette
     └── app/
         ├── components/            # navbar, containers, items, formulaire
         ├── pages/                 # une page par route
-        ├── services/              # un service par section (profile, skill, project, experience, formation, contact)
-        └── types/                 # Skill, Project, Experience, Formation, Contact
+        ├── services/              # un service par section (profile, skill, project, experience, formation, hobby, contact)
+        └── types/                 # Skill, Project, Experience, Formation, Hobby, Contact
+
 ```
 
 ## Prise en main
@@ -80,7 +79,7 @@ npx http-server dist/web/browser -p 8080
 ## Modifier le contenu
 
 1. Édite le service correspondant dans `src/app/services/` (par exemple `project-service.ts` pour les projets, `profile-service.ts` pour le titre et le profil).
-2. Dépose les images dans `public/projects/` et `public/formations/`, puis référence-les sans `/` initial (`projects/mon-image.png`).
+2. Dépose les images dans `public/projects/`, `public/formations/` ou `public/hobbies/<catégorie>/`, puis référence-les sans `/` initial (`projects/mon-image.png`).(`projects/mon-image.png`).
 3. Remplace `public/cv-jean-philippe-kamdem.pdf` pour mettre à jour le CV téléchargeable.
 4. Les icônes de compétences viennent de [Devicon](https://devicon.dev/), via CDN.
 
