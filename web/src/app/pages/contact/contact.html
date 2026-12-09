@@ -1,0 +1,16 @@
+<app-page-title title="Contact" />
+<div class="grid gap-10 md:grid-cols-2">
+  <ul class="space-y-3">
+    @for (contact of contacts(); track contact.label) {
+    <li>
+      <a [href]="contact.href" [attr.target]="contact.external ? '_blank' : null"
+        [attr.rel]="contact.external ? 'noopener noreferrer' : null" [attr.download]="contact.download ? '' : null"
+        class="block rounded-2xl border border-blush bg-white/60 p-4 transition hover:border-wine">
+        <span class="block text-sm text-bark/70">{{ contact.label }}</span>
+        <span class="font-medium text-wine">{{ contact.value }}</span>
+      </a>
+    </li>
+    }
+  </ul>
+  <app-contact-form />
+</div>

@@ -1,0 +1,6 @@
+<app-page-title title="Compétences" />
+<div class="grid gap-6 md:grid-cols-2">
+  @for (group of groups(); track group.title) {
+  <app-skill-container [title]="group.title" [skills]="group.skills" />
+  }
+</div>
